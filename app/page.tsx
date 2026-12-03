@@ -20,6 +20,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PublicHeader } from "./components/PublicHeader";
 import { PublicFooter } from "./components/PublicFooter";
 import { Crest } from "./components/Crest";
+import { LiveCountdown } from "./components/LiveCountdown";
 import { useSession } from "./session";
 import { bracket, fixtures, standings, teamIds, teams } from "./league";
 
@@ -273,6 +274,13 @@ export default function HomePage() {
         ? upcoming.awayLabel
         : "TBD";
 
+  const upcomingAt =
+    upcoming && "at" in upcoming
+      ? upcoming.at
+      : upcoming
+        ? Date.UTC(2026, 11, upcoming.day, 16, 20)
+        : fixtures[0].at;
+
   const tickerText = `SEASON 01 · 04–14 DEC 2026 (PKT) · RS 600 WINNER'S PRIZE · 06 CLUBS · 18 MATCHES · ${playedGroup}/15 GROUP PLAYED · TOP 4 QUALIFY FOR KNOCKOUTS`;
 
   return (
@@ -384,7 +392,7 @@ export default function HomePage() {
           </p>
         )}
 
-        {/* Section 2: Next Kickoff Clash Banner */}
+        {/* Section 2: Unified Countdown + Next Kickoff Clash Banner */}
         <section id="next-kickoff" className="clash-banner" aria-label="Next kickoff">
           {champion ? (
             <div className="clash-champion">
@@ -417,6 +425,13 @@ export default function HomePage() {
                 </span>
                 <span className="status-pill scheduled">Scheduled</span>
               </div>
+
+              <LiveCountdown
+                targetAt={upcomingAt}
+                label={totalPlayed === 0 ? "TOURNAMENT KICKOFF IN" : "NEXT KICKOFF IN"}
+              />
+
+              <div className="clash-divider" aria-hidden="true" />
 
               <div className="clash-stage">
                 <div className="clash-side clash-left">

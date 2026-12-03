@@ -3023,3 +3023,109 @@ textarea,
     justify-content: space-between;
   }
 }
+
+/* Big Live Tournament Countdown Timer */
+.countdown-panel {
+  padding: 18px 16px;
+  border: 1px solid #415126;
+  background: radial-gradient(circle at 50% 0%, #1c2513 0%, #0f1119 72%);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  display: grid;
+  gap: 14px;
+  box-shadow: 0 18px 40px #00000060;
+}
+
+.countdown-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.countdown-box {
+  padding: 14px 6px;
+  background: linear-gradient(170deg, #171b27 0%, #0d0f16 100%);
+  border-top: 2px solid #3c4b24;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.countdown-box strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.1rem, 8vw, 4.4rem);
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.countdown-sec {
+  border-top-color: var(--lime);
+  background: linear-gradient(170deg, #1f2915 0%, #0e1116 100%);
+}
+
+.countdown-sec strong {
+  color: var(--lime);
+  text-shadow: 0 0 26px #d1fb5338;
+}
+
+.countdown-box span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.countdown-live {
+  padding: 10px 0;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .countdown-panel {
+    padding: 24px 28px;
+  }
+  .countdown-grid {
+    gap: 14px;
+  }
+  .countdown-box {
+    padding: 20px 12px;
+  }
+  .countdown-box span {
+    font-size: 12px;
+  }
+}
+
+/* Integrated Countdown inside Clash Banner */
+.countdown-embedded {
+  display: grid;
+  gap: 10px;
+}
+
+.countdown-sublabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.clash-divider {
+  height: 1px;
+  border-top: 1px dashed #2e3647;
+}
