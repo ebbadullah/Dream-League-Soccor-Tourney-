@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Crown, Shield, Swords } from "lucide-react";
+import gsap from "gsap";
 import { PublicHeader } from "../components/PublicHeader";
 import { PublicFooter } from "../components/PublicFooter";
 import { Crest } from "../components/Crest";
@@ -9,30 +11,50 @@ import { useSession } from "../session";
 import { bracket, teams } from "../league";
 
 export default function KnockoutsPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const { scores, adjustments, dataLoading, dataError } = useSession();
   const knockout = bracket(scores, adjustments);
   const played = scores.filter((s) => s.match_id <= 15).length;
 
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".sub-hero-stagger, .bracket-card", {
+        y: 18,
+        opacity: 0.01,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power3.out",
+        immediateRender: false,
+        clearProps: "transform,opacity",
+      });
+    }, pageRef);
+    return () => media.revert();
+  }, []);
+
   return (
-    <div>
+    <div ref={pageRef}>
       <PublicHeader />
       <main className="shell page-main">
-        <div className="page-head">
-          <div>
-            <div className="kicker">
-              <Swords size={15} /> ELIMINATION STAGE · PKT
+        <section className="sub-hero-banner">
+          <div className="page-head">
+            <div>
+              <div className="kicker sub-hero-stagger">
+                <Swords size={15} /> ELIMINATION STAGE · PKT
+              </div>
+              <h1 className="sub-hero-stagger">Knockout Bracket</h1>
+              <p className="page-sub sub-hero-stagger">
+                {played === 15
+                  ? "Group stage complete. Top 4 seeds are locked."
+                  : `Seeds lock after all 15 group matches are published (${played}/15 played).`}
+              </p>
             </div>
-            <h1>Knockout Bracket</h1>
-            <p className="page-sub">
-              {played === 15
-                ? "Group stage complete. Top 4 seeds are locked."
-                : `Seeds lock after all 15 group matches are published (${played}/15 played).`}
-            </p>
+            <Link href="/standings/" className="button secondary sub-hero-stagger">
+              Points Table <ArrowRight size={16} />
+            </Link>
           </div>
-          <Link href="/standings/" className="button secondary">
-            Points Table <ArrowRight size={16} />
-          </Link>
-        </div>
+        </section>
 
         {dataError && (
           <p className="alert-banner error" role="alert">
@@ -49,7 +71,11 @@ export default function KnockoutsPage() {
               const isFinal = Boolean(s);
               return (
                 <article
-                  className={f.id === 18 ? "bracket-card final" : "bracket-card"}
+                  className={
+                    f.id === 18
+                      ? "bracket-card bracket-pro final"
+                      : "bracket-card bracket-pro"
+                  }
                   key={f.id}
                 >
                   <div className="match-meta">

@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Newspaper,
   Scale,
   ShieldAlert,
   UserCheck,
@@ -50,6 +51,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     },
     { label: "Matchday Results", href: "/admin/results/", icon: CalendarCheck },
     { label: "Points Adjustments", href: "/admin/adjustments/", icon: Scale },
+    { label: "Newsroom", href: "/admin/news/", icon: Newspaper },
     { label: "Standings Export", href: "/admin/export/", icon: Award },
   ];
 

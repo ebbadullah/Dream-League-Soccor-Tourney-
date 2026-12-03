@@ -18,6 +18,7 @@ const navLinks = [
   { label: "Fixtures", href: "/fixtures/" },
   { label: "Standings", href: "/standings/" },
   { label: "Knockouts", href: "/knockouts/" },
+  { label: "News", href: "/news/" },
   { label: "Rules", href: "/rules/" },
 ];
 

@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
+import gsap from "gsap";
 import { PublicHeader } from "../components/PublicHeader";
 import { PublicFooter } from "../components/PublicFooter";
 import { Crest } from "../components/Crest";
@@ -9,30 +11,50 @@ import { useSession } from "../session";
 import { standings, teams } from "../league";
 
 export default function StandingsPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const { scores, adjustments, dataLoading, dataError, hasSupabase } = useSession();
 
   const rows = standings(scores, adjustments);
   const played = scores.filter((s) => s.match_id <= 15).length;
   const hasRanking = played > 0 || adjustments.length > 0;
 
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".sub-hero-stagger", {
+        y: 16,
+        opacity: 0.01,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: "power3.out",
+        immediateRender: false,
+        clearProps: "transform,opacity",
+      });
+    }, pageRef);
+    return () => media.revert();
+  }, []);
+
   return (
-    <div>
+    <div ref={pageRef}>
       <PublicHeader />
       <main className="shell page-main">
-        <div className="page-head">
-          <div>
-            <div className="kicker">
-              <Trophy size={15} /> GROUP STAGE · READ-ONLY
+        <section className="sub-hero-banner">
+          <div className="page-head">
+            <div>
+              <div className="kicker sub-hero-stagger">
+                <Trophy size={15} /> GROUP STAGE · READ-ONLY
+              </div>
+              <h1 className="sub-hero-stagger">Points Table</h1>
+              <p className="page-sub sub-hero-stagger">
+                {played}/15 group matches played · Top 4 teams qualify for the semi-finals.
+              </p>
             </div>
-            <h1>Points Table</h1>
-            <p className="page-sub">
-              {played}/15 group matches played · Top 4 teams qualify for the semi-finals.
-            </p>
+            <Link href="/knockouts/" className="button secondary sub-hero-stagger">
+              Knockout Bracket <ArrowRight size={16} />
+            </Link>
           </div>
-          <Link href="/knockouts/" className="button secondary">
-            Knockout Bracket <ArrowRight size={16} />
-          </Link>
-        </div>
+        </section>
 
         {!hasSupabase && (
           <p className="demo-notice">Demo standings · sample results</p>
@@ -43,7 +65,7 @@ export default function StandingsPage() {
           </p>
         )}
 
-        <div className="table-card">
+        <div className="table-card table-pro">
           {dataLoading ? (
             <div className="panel-pad">Loading standings…</div>
           ) : (

@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, CircleHelp } from "lucide-react";
+import gsap from "gsap";
 import { PublicHeader } from "../components/PublicHeader";
 import { PublicFooter } from "../components/PublicFooter";
 
@@ -25,30 +27,54 @@ const ruleItems = [
 ];
 
 export default function RulesPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".sub-hero-stagger, .rule-pro", {
+        y: 18,
+        opacity: 0.01,
+        duration: 0.55,
+        stagger: 0.08,
+        ease: "power3.out",
+        immediateRender: false,
+        clearProps: "transform,opacity",
+      });
+    }, pageRef);
+    return () => media.revert();
+  }, []);
+
   return (
-    <div>
+    <div ref={pageRef}>
       <PublicHeader />
       <main className="shell page-main">
-        <div className="page-head">
-          <div>
-            <div className="kicker">
-              <CircleHelp size={15} /> TOURNAMENT FORMAT
+        <section className="sub-hero-banner">
+          <div className="page-head">
+            <div>
+              <div className="kicker sub-hero-stagger">
+                <CircleHelp size={15} /> TOURNAMENT FORMAT
+              </div>
+              <h1 className="sub-hero-stagger">Match Rules</h1>
+              <p className="page-sub sub-hero-stagger">
+                Official competition format, scoring rules, and team registration guidelines for Season 1.
+              </p>
             </div>
-            <h1>Match Rules</h1>
-            <p className="page-sub">
-              Official competition format, scoring rules, and team registration guidelines for Season 1.
-            </p>
+            <Link href="/login/" className="button primary sub-hero-stagger">
+              Team Login <ArrowRight size={16} />
+            </Link>
           </div>
-          <Link href="/login/" className="button primary">
-            Team Login <ArrowRight size={16} />
-          </Link>
-        </div>
+        </section>
 
         <div className="rules-stack">
-          {ruleItems.map((rule) => (
-            <article key={rule.title} className="panel-card">
-              <h2>{rule.title}</h2>
-              <p className="rule-copy">{rule.body}</p>
+          {ruleItems.map((rule, idx) => (
+            <article key={rule.title} className="panel-card rule-pro">
+              <div className="rule-num">0{idx + 1}</div>
+              <div>
+                <h2>{rule.title}</h2>
+                <p className="rule-copy">{rule.body}</p>
+              </div>
             </article>
           ))}
         </div>

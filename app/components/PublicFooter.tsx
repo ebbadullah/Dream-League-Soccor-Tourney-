@@ -14,6 +14,7 @@ export function PublicFooter() {
         <Link href="/fixtures/">Fixtures</Link>
         <Link href="/standings/">Standings</Link>
         <Link href="/knockouts/">Knockouts</Link>
+        <Link href="/news/">News</Link>
         <Link href="/rules/">Rules</Link>
       </nav>
     </footer>

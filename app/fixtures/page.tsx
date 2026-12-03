@@ -10,6 +10,7 @@ import { useSession } from "../session";
 import { fixtures, formatMatchday, teamIds, teams, type Team } from "../league";
 
 export default function FixturesPage() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<Team | "all">("all");
   const { scores, dataLoading, dataError } = useSession();
@@ -17,56 +18,80 @@ export default function FixturesPage() {
   const shown = fixtures.filter(
     (f) => filter === "all" || f.home === filter || f.away === filter
   );
-
-  // Group fixtures by date (day number in Dec 2026 PKT)
   const groupedDays = Array.from(new Set(shown.map((f) => f.day))).sort((a, b) => a - b);
+
+  useEffect(() => {
+    if (!pageRef.current) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".sub-hero-stagger", {
+        y: 16,
+        opacity: 0.01,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: "power3.out",
+        immediateRender: false,
+        clearProps: "transform,opacity",
+      });
+    }, pageRef);
+    return () => media.revert();
+  }, []);
 
   useEffect(() => {
     if (!listRef.current) return;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
-        listRef.current,
-        { opacity: 0.7, y: 6 },
-        { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", clearProps: "transform,opacity" }
+        ".day-group",
+        { opacity: 0.4, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        }
       );
     });
     return () => media.revert();
   }, [filter]);
 
   return (
-    <div>
+    <div ref={pageRef}>
       <PublicHeader />
       <main className="shell page-main">
-        <div className="page-head">
-          <div>
-            <div className="kicker">
-              <CalendarDays size={15} /> GROUP STAGE SCHEDULE · PKT
+        <section className="sub-hero-banner">
+          <div className="page-head">
+            <div>
+              <div className="kicker sub-hero-stagger">
+                <CalendarDays size={15} /> GROUP STAGE SCHEDULE · PKT
+              </div>
+              <h1 className="sub-hero-stagger">Fixtures</h1>
+              <p className="page-sub sub-hero-stagger">
+                All times in Pakistan Standard Time (PKT). Scores appear only after official publication.
+              </p>
             </div>
-            <h1>Fixtures</h1>
-            <p className="page-sub">
-              All times in Pakistan Standard Time (PKT). Scores appear only after official publication.
-            </p>
+            <div className="page-filter sub-hero-stagger">
+              <label htmlFor="team-filter" className="sr-only">
+                Filter by team
+              </label>
+              <select
+                id="team-filter"
+                aria-label="Filter fixtures by team"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value as Team | "all")}
+              >
+                <option value="all">All teams</option>
+                {teamIds.map((id) => (
+                  <option key={id} value={id}>
+                    {teams[id]}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-          <div className="page-filter">
-            <label htmlFor="team-filter" className="sr-only">
-              Filter by team
-            </label>
-            <select
-              id="team-filter"
-              aria-label="Filter fixtures by team"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value as Team | "all")}
-            >
-              <option value="all">All teams</option>
-              {teamIds.map((id) => (
-                <option key={id} value={id}>
-                  {teams[id]}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        </section>
 
         {dataError && (
           <p className="alert-banner error" role="alert">
@@ -86,7 +111,7 @@ export default function FixturesPage() {
                 <section key={day} className="day-group" aria-label={formatMatchday(day, true)}>
                   <div className="day-group-head">
                     <h2>{formatMatchday(day, true)}</h2>
-                    <span className="count">
+                    <span className="bento-tag">
                       {dayMatches.length} {dayMatches.length === 1 ? "match" : "matches"}
                     </span>
                   </div>
@@ -95,7 +120,7 @@ export default function FixturesPage() {
                       const s = scores.find((r) => r.match_id === f.id);
                       const isFinal = Boolean(s);
                       return (
-                        <article className="match" key={f.id}>
+                        <article className="match match-pro" key={f.id}>
                           <div className="match-meta">
                             <span>M{String(f.id).padStart(2, "0")}</span>
                             <time dateTime={new Date(f.at).toISOString()}>
