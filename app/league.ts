@@ -58,6 +58,9 @@ export type TeamRequest = {
   user_id: string;
   team: Team;
   status: "pending" | "approved" | "rejected";
+  custom_name?: string | null;
+  logo_url?: string | null;
+  entry_fee_confirmed?: boolean;
 };
 
 export function formatMatchday(day: number, long = false) {
@@ -177,5 +180,27 @@ export function buildStandingsPrompt(scores: Score[], adjustments: Adjustment[] 
     "Headline: POINTS TABLE. Reproduce every team name and number in the following table exactly. Keep the rows in order and add no logos, results, or extra rows.",
     "Rank | Team | P | W | D | L | GD | Pts",
     table,
+  ].join("\n");
+}
+
+export function buildFixturePrompt(match: {
+  id: number;
+  day: number;
+  time: string;
+  home: Team | null;
+  away: Team | null;
+  title?: string;
+  homeLabel?: string;
+  awayLabel?: string;
+}) {
+  const homeName = match.home ? teams[match.home] : (match.homeLabel ?? "TBD");
+  const awayName = match.away ? teams[match.away] : (match.awayLabel ?? "TBD");
+  const stage = match.title ?? `MATCH ${String(match.id).padStart(2, "0")} · GROUP STAGE`;
+
+  return [
+    `Create a bold esports matchday poster for Dream League Soccor Season 1 (${stage}).`,
+    `Main matchup text: "${homeName} VS ${awayName}".`,
+    `Date and kickoff time below the matchup: "${match.day} DECEMBER 2026 · ${match.time} PKT".`,
+    "Dark stadium floodlights, acid-lime accents (#d1fb53), condensed sports typography, dramatic football atmosphere.",
   ].join("\n");
 }

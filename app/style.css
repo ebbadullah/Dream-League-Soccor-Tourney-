@@ -3129,3 +3129,226 @@ textarea,
   height: 1px;
   border-top: 1px dashed #2e3647;
 }
+
+/* Multi-Step Team Registration Wizard & 100 PKR Fee */
+.wizard-wrap {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.wizard-step {
+  display: grid;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.stepper-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fee-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #4d602a;
+  background: linear-gradient(135deg, #1b2412 0%, #11141d 100%);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.fee-banner h2 {
+  margin: 4px 0 0;
+  color: var(--lime);
+}
+
+.fee-check-box {
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  background: #141722;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* AI Image Generator Studio */
+.fixture-poster-picker {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ai-gen-wrap {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.ai-controls-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.ai-options-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.ai-field-label {
+  display: block;
+  font-size: 14px;
+  color: #dfe0ec;
+  margin-bottom: 7px;
+}
+
+.aspect-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-stage-box {
+  padding: 16px;
+  border: 1px solid #394426;
+  background: #0d0f16;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.ai-skeleton {
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+  background: linear-gradient(120deg, #121520 25%, #1c2219 50%, #121520 75%);
+  background-size: 200% 100%;
+  animation: aiShimmer 1.6s infinite linear;
+}
+
+@keyframes aiShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.spin-icon {
+  animation: spin360 1s linear infinite;
+}
+
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-preview-img {
+  max-width: 100%;
+  max-height: 540px;
+  width: auto;
+  display: block;
+  border: 1px solid var(--edge);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.hidden-img {
+  display: none;
+}
+
+.ai-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ai-history-section {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+
+.ai-history-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.ai-history-card {
+  border: 1px solid var(--edge);
+  background: #141620;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-history-thumb {
+  height: 160px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0b0d13;
+}
+
+.ai-history-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-history-meta {
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.ai-history-prompt {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-history-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .ai-options-row {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+  }
+  .ai-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .ai-history-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.poster-studio-wrap {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}

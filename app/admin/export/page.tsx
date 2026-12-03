@@ -1,46 +1,42 @@
 "use client";
 
-import { useState } from "react";
-import { Award, CheckCircle2, Clipboard } from "lucide-react";
+import { Award, Sparkles } from "lucide-react";
 import { AdminShell } from "../../components/AdminShell";
 import { Crest } from "../../components/Crest";
+import { PosterStudio } from "../../components/PosterStudio";
 import { useSession } from "../../session";
-import { buildStandingsPrompt, standings, teams } from "../../league";
+import { standings, teams } from "../../league";
 
 export default function AdminExportPage() {
   const { scores, adjustments } = useSession();
-  const [copied, setCopied] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-
   const rows = standings(scores, adjustments);
   const played = scores.filter((s) => s.match_id <= 15).length;
   const hasRank = played > 0 || adjustments.length > 0;
-  const prompt = buildStandingsPrompt(scores, adjustments);
-
-  async function copyPrompt() {
-    setCopied(false);
-    setErrorMsg("");
-    try {
-      await navigator.clipboard.writeText(prompt);
-      setCopied(true);
-    } catch {
-      setErrorMsg("Clipboard access failed. Copy the prompt text manually below.");
-    }
-  }
 
   return (
     <AdminShell>
       <div className="page-head">
         <div>
           <div className="kicker">
-            <Award size={15} /> PUBLISHED TABLE EXPORT
+            <Award size={15} /> PUBLISHED TABLE &amp; POSTER STUDIO
           </div>
-          <h1>Standings Export</h1>
+          <h1>Standings &amp; Poster Export</h1>
           <p className="page-sub">
-            Preview the current published table and copy the image prompt for social graphics.
+            Generate crisp 1080p HD posters with real club crests, exact standings, and PKT match timings.
           </p>
         </div>
       </div>
+
+      <section className="panel-card">
+        <div className="kicker">
+          <Sparkles size={15} /> HD BROADCAST POSTER STUDIO
+        </div>
+        <h2>Matchday &amp; Standings Poster Generator</h2>
+        <p className="muted-copy">
+          Renders real club crests and exact tournament numbers directly in HD—with optional AI stadium backdrops.
+        </p>
+        <PosterStudio scores={scores} adjustments={adjustments} />
+      </section>
 
       <section className="panel-card">
         <h2>Published Standings Preview</h2>
@@ -87,39 +83,6 @@ export default function AdminExportPage() {
           <div className="table-note">
             <span /> {played}/15 played · Top 4 qualify
           </div>
-        </div>
-      </section>
-
-      <section className="panel-card">
-        <h2>Image Prompt</h2>
-        <p className="muted-copy">
-          Includes the exact current published table values in order.
-        </p>
-        <textarea
-          className="prompt-box"
-          aria-label="Standings image prompt"
-          readOnly
-          value={prompt}
-          rows={11}
-        />
-        {copied && (
-          <p className="alert-banner success" role="status">
-            <CheckCircle2 size={16} /> Image prompt copied to clipboard.
-          </p>
-        )}
-        {errorMsg && (
-          <p className="alert-banner error" role="alert">
-            {errorMsg}
-          </p>
-        )}
-        <div className="form-actions">
-          <button
-            type="button"
-            className="button primary"
-            onClick={() => void copyPrompt()}
-          >
-            <Clipboard size={16} /> Copy Image Prompt
-          </button>
         </div>
       </section>
     </AdminShell>
